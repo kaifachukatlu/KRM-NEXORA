@@ -108,7 +108,6 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   transition: all 0.5s ease;
-  flex-grow: 1;
 }
 
 .project-card:hover .project-desc {
@@ -136,6 +135,10 @@
 .text-cyan { color: #22d3ee; }
 .text-emerald { color: #34d399; }
 .text-pink { color: #f472b6; }
+
+.project-card .project-tags {
+  margin-top: auto;
+}
 
 .project-btn {
   display: inline-flex;

@@ -76,10 +76,12 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
              </div>
              
              <div className="project-modal-sidebar">
-                <div>
-                  <h4 className="sidebar-heading">Role</h4>
-                  <p className="sidebar-text">{project.role}</p>
-                </div>
+                {project.role && (
+                  <div>
+                    <h4 className="sidebar-heading">Role</h4>
+                    <p className="sidebar-text">{project.role}</p>
+                  </div>
+                )}
                 <div>
                   <h4 className="sidebar-heading">Technologies</h4>
                   <div className="project-tags">

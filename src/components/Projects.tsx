@@ -74,8 +74,111 @@ const projects: Project[] = [
     bgAccent: "",
     textAccent: "text-pink",
     link: "https://achukatulu-kaif.vercel.app/"
+  },
+  {
+    title: "SkillOrbit – Student Skill Analytics",
+    badge: "EdTech 🎓",
+    tags: ["React", "Three.js", "FastAPI", "scikit-learn"],
+    description: "Maps each student's skills, finds the gaps for their target career and builds a personal learning path.",
+    fullDescription: "A learning analytics platform for students and faculty. It scores skills from tests, projects and courses, compares them with career roles, and orders the next topics to study. It includes an interactive 3D skill map, an adaptive AI tutor, a what-if simulator, a weekly study planner and PDF skill reports.",
+    images: ["/skillorbit-1.png", "/skillorbit-2.png"],
+    accent: "accent-violet",
+    bgAccent: "",
+    textAccent: "text-violet",
+    link: "#"
+  },
+  {
+    title: "KrishiGate – Farming Assistant",
+    badge: "Multilingual 🌾",
+    tags: ["React", "FastAPI", "Gemini", "RAG"],
+    description: "Farming chatbot in English, Tamil, Telugu and Tanglish that names the crop guide page behind its answers.",
+    fullDescription: "A farming assistant prototype for Tamil Nadu. Crop answers come from agricultural university guides and name the page used. Pesticide questions are checked by fixed rules against the official approved and banned lists, never decided by the AI model. It also includes voice support and a human review area.",
+    images: [],
+    accent: "accent-emerald",
+    bgAccent: "",
+    textAccent: "text-emerald",
+    link: "#"
+  },
+  {
+    title: "NeuroScreen – Autism Screening Support",
+    badge: "Healthcare AI 🧠",
+    tags: ["React", "FastAPI", "Explainable AI", "Computer Vision"],
+    description: "Screening support tool with an adaptive questionnaire that holds back when it is not certain.",
+    fullDescription: "A research project that supports early autism screening. The questionnaire adapts to earlier answers so fewer questions are needed, and uncertain cases are flagged instead of forcing a yes or no result. Explainable AI shows what influenced each result. It supports screening and does not replace a clinical diagnosis.",
+    images: [],
+    accent: "accent-cyan",
+    bgAccent: "",
+    textAccent: "text-cyan",
+    link: "https://autism-disorder-analyzer.vercel.app"
+  },
+  {
+    title: "VitaSense – Wearable Health Monitoring",
+    badge: "Health Tech ⌚",
+    tags: ["React", "TypeScript", "FastAPI", "Signal Processing"],
+    description: "Wearable data dashboard designed to reduce false heart-rate alerts by checking for movement.",
+    fullDescription: "A health monitoring research platform that analyses heart-rate and motion signals from wearables. It includes dashboards, replay of recorded sensor data, trends, alerts and an AI health companion, along with a benchmark comparing different ways to reduce false alarms.",
+    images: [],
+    accent: "accent-pink",
+    bgAccent: "",
+    textAccent: "text-pink",
+    link: "https://vitasense-health-tracker.vercel.app"
+  },
+  {
+    title: "Adaptive BB84 Quantum Cryptography",
+    badge: "Research 🔐",
+    tags: ["Python", "Qiskit", "Streamlit", "Machine Learning"],
+    description: "Simulates quantum key exchange, detects unsafe channel conditions and restarts key generation.",
+    fullDescription: "A simulation of the BB84 quantum key distribution protocol over noisy and lossy channels, including eavesdropping. When conditions are unsafe, the framework discards the compromised key and adapts its next attempt. Safe keys go through error correction and privacy amplification before being used for encryption.",
+    images: [],
+    accent: "accent-violet",
+    bgAccent: "",
+    textAccent: "text-violet",
+    link: "#"
+  },
+  {
+    title: "Animal Health & Species Detector",
+    badge: "Computer Vision 🐾",
+    tags: ["Python", "FastAPI", "TensorFlow", "Grad-CAM"],
+    description: "Identifies an animal from a photo, screens for skin conditions and shows what the model looked at.",
+    fullDescription: "A machine learning web app that first recognises the species, then sends dog, cat and cattle photos to a dedicated skin condition model. Heatmaps show which part of the image influenced the result, and a virtual advisor gives general care guidance. It is a research project and does not replace a vet.",
+    images: [],
+    accent: "accent-emerald",
+    bgAccent: "",
+    textAccent: "text-emerald",
+    link: "#"
+  },
+  {
+    title: "HireSpace – Job Portal",
+    badge: "Full Stack 💼",
+    tags: ["React", "Vite", "JavaScript"],
+    description: "Job portal demo where candidates search and apply, and recruiters post jobs and manage applicants.",
+    fullDescription: "A job portal demo with separate candidate and recruiter views. Candidates can filter jobs, apply with a resume and follow their application status. Recruiters can post and close vacancies, review applicants and move them through each hiring stage.",
+    images: [],
+    accent: "accent-cyan",
+    bgAccent: "",
+    textAccent: "text-cyan",
+    link: "https://hirespace-kappa.vercel.app"
+  },
+  {
+    title: "Aura Quiz – Online Assessments",
+    badge: "EdTech 📝",
+    tags: ["React", "TypeScript", "Express", "Tailwind CSS"],
+    description: "Quiz platform with quiz creation, timed tests and performance analytics.",
+    fullDescription: "An online quiz platform with a dashboard, quiz builder, timed quiz screen and analytics page, designed for educators and learners.",
+    images: [],
+    accent: "accent-violet",
+    bgAccent: "",
+    textAccent: "text-violet",
+    link: "https://aura-quiz-omega.vercel.app"
   }
 ];
+
+const spotlightColors: Record<string, `rgba(${number}, ${number}, ${number}, ${number})`> = {
+  "accent-violet": "rgba(139, 92, 246, 0.25)",
+  "accent-cyan": "rgba(6, 182, 212, 0.25)",
+  "accent-emerald": "rgba(16, 185, 129, 0.25)",
+  "accent-pink": "rgba(236, 72, 153, 0.25)",
+};
 
 const Projects: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -110,16 +213,10 @@ const Projects: React.FC = () => {
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.2 }}
+              transition={{ duration: 0.6, delay: (idx % 3) * 0.15 }}
             >
               <SpotlightCard
-                spotlightColor={
-                  project.title.includes("Medical") 
-                    ? "rgba(139, 92, 246, 0.25)" 
-                    : project.title.includes("Irrigation") 
-                    ? "rgba(6, 182, 212, 0.25)" 
-                    : "rgba(16, 185, 129, 0.25)"
-                }
+                spotlightColor={spotlightColors[project.accent]}
                 className={`project-card ${project.accent}`}
               >
                 {/* Badge */}
