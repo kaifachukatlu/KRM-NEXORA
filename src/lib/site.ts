@@ -1,6 +1,6 @@
 export const site = {
   name: "KRM NEXORA",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://krm-nexora.vercel.app",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://krm-nexora.vercel.app").replace(/\/+$/, ""),
   phone: { label: "94412 05786", href: "tel:+919441205786" },
   whatsapp: { label: "63044 57355", href: "https://wa.me/916304457355" },
   email: "support@krmnexora.com",
